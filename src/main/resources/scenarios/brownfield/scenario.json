@@ -1,0 +1,11 @@
+{
+  "requirement": "Let users give a link an optional lifetime in seconds. After that, visitors must get 410 Gone. Existing links must keep working.",
+  "decisions": {
+    "approve-design": [
+      "approve"
+    ],
+    "approve-release": [
+      "approve"
+    ]
+  }
+}

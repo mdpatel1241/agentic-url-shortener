@@ -1,0 +1,44 @@
+{
+  "decisions": [
+    "Count requests per client and minute. It is easy to understand. Alternative: a token bucket, which is smoother.",
+    "Accept only public domain names. No lookup is needed, so creating links stays fast.",
+    "Never limit redirects, because they are the real traffic."
+  ],
+  "tasks": [
+    {
+      "id": "limiter",
+      "title": "Limit per client",
+      "after": [],
+      "file": "src/main/java/shortener/RateLimiter.java"
+    },
+    {
+      "id": "service",
+      "title": "Refuse unsafe addresses",
+      "after": [],
+      "file": "src/main/java/shortener/LinkService.java"
+    },
+    {
+      "id": "api",
+      "title": "Use the limit",
+      "after": [
+        "limiter"
+      ],
+      "file": "src/main/java/shortener/Api.java"
+    },
+    {
+      "id": "openapi",
+      "title": "Describe 429",
+      "after": [],
+      "file": "openapi.yaml"
+    },
+    {
+      "id": "tests",
+      "title": "Abuse tests",
+      "after": [
+        "api",
+        "service"
+      ],
+      "file": "src/test/java/shortener/AbuseTest.java"
+    }
+  ]
+}

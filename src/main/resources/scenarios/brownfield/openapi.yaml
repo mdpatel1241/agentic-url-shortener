@@ -1,0 +1,14 @@
+<<<<<<<
+                alias: { type: string, pattern: "[A-Za-z0-9_-]{3,30}" }
+=======
+                alias: { type: string, pattern: "[A-Za-z0-9_-]{3,30}" }
+                ttlSeconds: { type: integer, minimum: 1, description: Lifetime of the link }
+>>>>>>>
+<<<<<<<
+        "301": { description: Redirect to the address }
+        "404": { description: Unknown link }
+=======
+        "301": { description: Redirect to the address }
+        "404": { description: Unknown link }
+        "410": { description: The link has expired }
+>>>>>>>

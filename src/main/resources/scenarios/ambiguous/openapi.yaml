@@ -1,0 +1,7 @@
+<<<<<<<
+        "409": { description: The alias is already used }
+=======
+        "409": { description: The alias is already used }
+        "422": { description: The address is not a public domain name }
+        "429": { description: Too many new links from this client }
+>>>>>>>

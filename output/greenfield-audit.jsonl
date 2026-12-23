@@ -1,0 +1,43 @@
+{"time":"2026-12-23T17:44:57.877522638Z","event":"started","node":"requirements","detail":"attempt 1","previous":""}
+{"time":"2026-12-23T17:44:57.925952935Z","event":"succeeded","node":"requirements","detail":"output 132377000b261393, inputs {}, 46 ms","previous":"68f96e74770b0b1b"}
+{"time":"2026-12-23T17:44:57.927033648Z","event":"started","node":"clarify","detail":"attempt 1","previous":"6fe27d0b173b7ea2"}
+{"time":"2026-12-23T17:44:57.927419971Z","event":"started","node":"impact","detail":"attempt 1","previous":"6840b5e557c28f7f"}
+{"time":"2026-12-23T17:44:57.929270199Z","event":"succeeded","node":"clarify","detail":"output ce6b69afe7225ace, inputs {requirements=132377000b261393}, 2 ms","previous":"45d437ff8c62f1b7"}
+{"time":"2026-12-23T17:44:57.931655523Z","event":"succeeded","node":"impact","detail":"output 2fcc607ea68a1a3a, inputs {requirements=132377000b261393}, 4 ms","previous":"a9cd28ccfac0da82"}
+{"time":"2026-12-23T17:44:57.931958205Z","event":"started","node":"plan","detail":"attempt 1","previous":"d4f88d0a631a5479"}
+{"time":"2026-12-23T17:44:57.946138736Z","event":"succeeded","node":"plan","detail":"output 97e689c073504b61, inputs {clarify=ce6b69afe7225ace, impact=2fcc607ea68a1a3a, requirements=132377000b261393}, 15 ms","previous":"751580396e5b3a15"}
+{"time":"2026-12-23T17:44:57.946569550Z","event":"started","node":"design","detail":"attempt 1","previous":"e989c85f7aece68e"}
+{"time":"2026-12-23T17:44:57.949155531Z","event":"succeeded","node":"design","detail":"output 3181a39473f062de, inputs {plan=97e689c073504b61}, 3 ms","previous":"1bee1a2f8a9ea4e5"}
+{"time":"2026-12-23T17:44:57.949410128Z","event":"started","node":"approve-design","detail":"attempt 1","previous":"365e29b133203f99"}
+{"time":"2026-12-23T17:44:57.955622901Z","event":"succeeded","node":"approve-design","detail":"Approved by scripted reviewer, content 3181a39473f062de, inputs {design=3181a39473f062de}, 6 ms","previous":"e239d29984a97fa3"}
+{"time":"2026-12-23T17:44:57.955930692Z","event":"started","node":"code:link","detail":"attempt 1","previous":"ae4ad16d3c06c3c3"}
+{"time":"2026-12-23T17:44:57.956139504Z","event":"started","node":"code:exception","detail":"attempt 1","previous":"fcbf0adfc422b6a4"}
+{"time":"2026-12-23T17:44:57.956346651Z","event":"started","node":"code:openapi","detail":"attempt 1","previous":"767d9c57b810fdf3"}
+{"time":"2026-12-23T17:44:57.969126724Z","event":"succeeded","node":"code:exception","detail":"output 6eff3a70c306db02, inputs {approve-design=31ef09c78a4fd528}, 13 ms","previous":"5a892b2ee48c85cf"}
+{"time":"2026-12-23T17:44:57.969474035Z","event":"started","node":"code:errors","detail":"attempt 1","previous":"9cb4e2ceb3d2eb71"}
+{"time":"2026-12-23T17:44:57.973487323Z","event":"succeeded","node":"code:openapi","detail":"output 141b4632c5437289, inputs {approve-design=31ef09c78a4fd528}, 17 ms","previous":"6dbf111e442e2829"}
+{"time":"2026-12-23T17:44:57.974271481Z","event":"succeeded","node":"code:link","detail":"output 55c305dfb844dabc, inputs {approve-design=31ef09c78a4fd528}, 19 ms","previous":"b3539787e3f89d63"}
+{"time":"2026-12-23T17:44:57.974510387Z","event":"started","node":"code:service","detail":"attempt 1","previous":"29cb03b786c65a96"}
+{"time":"2026-12-23T17:44:57.978857201Z","event":"succeeded","node":"code:service","detail":"output d8d26c4718fc9830, inputs {approve-design=31ef09c78a4fd528, code:exception=6eff3a70c306db02, code:link=55c305dfb844dabc}, 4 ms","previous":"af46654ffd82f64d"}
+{"time":"2026-12-23T17:44:57.979082578Z","event":"started","node":"code:service-tests","detail":"attempt 1","previous":"eec5215b47cb40a5"}
+{"time":"2026-12-23T17:44:57.982337976Z","event":"succeeded","node":"code:errors","detail":"output bd79bc6a7a4fee8d, inputs {approve-design=31ef09c78a4fd528, code:exception=6eff3a70c306db02}, 13 ms","previous":"06cd446f75e71a24"}
+{"time":"2026-12-23T17:44:57.982568666Z","event":"started","node":"code:api","detail":"attempt 1","previous":"9fffda1f6472a7d9"}
+{"time":"2026-12-23T17:44:57.983999483Z","event":"succeeded","node":"code:service-tests","detail":"output 1eedb5bd0260a032, inputs {approve-design=31ef09c78a4fd528, code:service=d8d26c4718fc9830}, 4 ms","previous":"6c30d9aed9a00b9a"}
+{"time":"2026-12-23T17:44:57.987846971Z","event":"succeeded","node":"code:api","detail":"output 698fd92a61d0fd72, inputs {approve-design=31ef09c78a4fd528, code:errors=bd79bc6a7a4fee8d, code:service=d8d26c4718fc9830}, 5 ms","previous":"c9a9debb3b70f93d"}
+{"time":"2026-12-23T17:44:57.988176418Z","event":"started","node":"code:api-tests","detail":"attempt 1","previous":"b7677f04780b0a16"}
+{"time":"2026-12-23T17:44:57.991410560Z","event":"succeeded","node":"code:api-tests","detail":"output 9e5b82b8b1b0be9f, inputs {approve-design=31ef09c78a4fd528, code:api=698fd92a61d0fd72}, 3 ms","previous":"fb47a4a93f32eba5"}
+{"time":"2026-12-23T17:44:57.991633502Z","event":"started","node":"test","detail":"attempt 1","previous":"2c0341d985bddb11"}
+{"time":"2026-12-23T17:44:57.991826710Z","event":"started","node":"security","detail":"attempt 1","previous":"a9c8db6ba8bd0fa4"}
+{"time":"2026-12-23T17:44:57.992007342Z","event":"started","node":"contract","detail":"attempt 1","previous":"32b48f3ed06553cc"}
+{"time":"2026-12-23T17:44:57.992176504Z","event":"started","node":"document","detail":"attempt 1","previous":"cab5dadd9670dfa1"}
+{"time":"2026-12-23T17:44:58.001264420Z","event":"succeeded","node":"security","detail":"output 82acd0683c15df87, inputs {code:api=698fd92a61d0fd72, code:api-tests=9e5b82b8b1b0be9f, code:errors=bd79bc6a7a4fee8d, code:exception=6eff3a70c306db02, code:link=55c305dfb844dabc, code:openapi=141b4632c5437289, code:service=d8d26c4718fc9830, code:service-tests=1eedb5bd0260a032}, 10 ms","previous":"0bac1294268650ec"}
+{"time":"2026-12-23T17:44:58.006449070Z","event":"succeeded","node":"document","detail":"output 43e7219900c2ff93, inputs {code:api=698fd92a61d0fd72, code:api-tests=9e5b82b8b1b0be9f, code:errors=bd79bc6a7a4fee8d, code:exception=6eff3a70c306db02, code:link=55c305dfb844dabc, code:openapi=141b4632c5437289, code:service=d8d26c4718fc9830, code:service-tests=1eedb5bd0260a032}, 14 ms","previous":"b16b0ba63f8a3be7"}
+{"time":"2026-12-23T17:44:58.019632011Z","event":"succeeded","node":"contract","detail":"output bda93370e344e892, inputs {code:api=698fd92a61d0fd72, code:api-tests=9e5b82b8b1b0be9f, code:errors=bd79bc6a7a4fee8d, code:exception=6eff3a70c306db02, code:link=55c305dfb844dabc, code:openapi=141b4632c5437289, code:service=d8d26c4718fc9830, code:service-tests=1eedb5bd0260a032}, 27 ms","previous":"fd07230616d34a4c"}
+{"time":"2026-12-23T17:45:00.686509189Z","event":"succeeded","node":"test","detail":"output dc4f58348247e734, inputs {code:api=698fd92a61d0fd72, code:api-tests=9e5b82b8b1b0be9f, code:errors=bd79bc6a7a4fee8d, code:exception=6eff3a70c306db02, code:link=55c305dfb844dabc, code:openapi=141b4632c5437289, code:service=d8d26c4718fc9830, code:service-tests=1eedb5bd0260a032}, 2695 ms","previous":"d0719831dfe7681f"}
+{"time":"2026-12-23T17:45:00.686933661Z","event":"started","node":"readiness","detail":"attempt 1","previous":"3c8dc16a88f88de7"}
+{"time":"2026-12-23T17:45:00.689893763Z","event":"succeeded","node":"readiness","detail":"output 4e320d9d037de2c7, inputs {contract=bda93370e344e892, document=43e7219900c2ff93, security=82acd0683c15df87, test=dc4f58348247e734}, 3 ms","previous":"ca133191e5937c64"}
+{"time":"2026-12-23T17:45:00.690241093Z","event":"started","node":"approve-release","detail":"attempt 1","previous":"562e117cc4e3d71e"}
+{"time":"2026-12-23T17:45:00.693641266Z","event":"succeeded","node":"approve-release","detail":"Approved by scripted reviewer, content 6e182dabcd8fd7e7, inputs {readiness=4e320d9d037de2c7}, 3 ms","previous":"5b788e3305d089e2"}
+{"time":"2026-12-23T17:45:00.695584515Z","event":"started","node":"release","detail":"attempt 1","previous":"2323d493bbdbc822"}
+{"time":"2026-12-23T17:45:00.704047498Z","event":"succeeded","node":"release","detail":"output 3fd75738f2d64162, inputs {approve-release=be7b6b64ae1761d1}, 9 ms","previous":"85de0a7708c4e9fb"}
+{"time":"2026-12-23T17:45:00.707233465Z","event":"finished","node":"","detail":"{steps started=21, success rate=100%, most steps at once=4, retries=0, sent back=0, rollbacks=0, mean time to recovery=-, total time=2840 ms}","previous":"be9469286b057b5a"}

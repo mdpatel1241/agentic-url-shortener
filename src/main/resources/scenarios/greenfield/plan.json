@@ -1,0 +1,71 @@
+{
+  "decisions": [
+    "Append every change to one file. It is simple and a crash can only damage the last line. Alternative: PostgreSQL, needed for several instances.",
+    "Make codes from a number in base 62 plus 2 random characters. Numbers are reserved in ranges, so several servers can create codes without a clash. Alternative: only random codes, which need a check in the database every time.",
+    "Redirect with 301, because the address of a link never changes. Browsers may not store it, so every click is counted.",
+    "Listen only on this machine unless an API key is set.",
+    "No separate cache, because all links are already in memory. A cache is needed once the links are in a database."
+  ],
+  "tasks": [
+    {
+      "id": "link",
+      "title": "The link record",
+      "after": [],
+      "file": "src/main/java/shortener/Link.java"
+    },
+    {
+      "id": "exception",
+      "title": "Exception with an HTTP status",
+      "after": [],
+      "file": "src/main/java/shortener/LinkException.java"
+    },
+    {
+      "id": "errors",
+      "title": "One handler for all errors",
+      "after": [
+        "exception"
+      ],
+      "file": "src/main/java/shortener/ErrorHandler.java"
+    },
+    {
+      "id": "service",
+      "title": "Rules and storage",
+      "after": [
+        "link",
+        "exception"
+      ],
+      "file": "src/main/java/shortener/LinkService.java"
+    },
+    {
+      "id": "api",
+      "title": "HTTP endpoints",
+      "after": [
+        "service",
+        "errors"
+      ],
+      "file": "src/main/java/shortener/Api.java"
+    },
+    {
+      "id": "openapi",
+      "title": "API description",
+      "after": [],
+      "file": "openapi.yaml"
+    },
+    {
+      "id": "service-tests",
+      "title": "Unit tests",
+      "after": [
+        "service"
+      ],
+      "file": "src/test/java/shortener/LinkServiceTest.java"
+    },
+    {
+      "id": "api-tests",
+      "title": "HTTP tests",
+      "after": [
+        "api"
+      ],
+      "file": "src/test/java/shortener/ApiTest.java"
+    }
+  ]
+}

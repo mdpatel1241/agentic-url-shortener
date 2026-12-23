@@ -1,0 +1,38 @@
+{
+  "problem": "Create the URL shortener service",
+  "concepts": [],
+  "questions": [],
+  "assumptions": [
+    "Users may choose their own short code (alias) with 3 to 30 characters."
+  ],
+  "criteria": [
+    {
+      "text": "A link can be created, followed, counted and deleted",
+      "test": "ApiTest#testCreateRedirectDelete"
+    },
+    {
+      "text": "Links and clicks survive a restart, even after a half-written line",
+      "test": "LinkServiceTest#testRestart"
+    },
+    {
+      "text": "Codes have 7 characters and never repeat, even after a restart",
+      "test": "LinkServiceTest#testUniqueCodes"
+    },
+    {
+      "text": "Bad addresses and used aliases are refused",
+      "test": "LinkServiceTest#testInvalidInput"
+    },
+    {
+      "text": "Managing links needs the API key if one is set",
+      "test": "ApiTest#testApiKey"
+    },
+    {
+      "text": "Every error has the same JSON format and shows no internal details",
+      "test": "ApiTest#testErrorFormat"
+    }
+  ],
+  "risks": [
+    "Everything is in memory and one file, so only one instance can run.",
+    "A power failure can lose the last writes."
+  ]
+}

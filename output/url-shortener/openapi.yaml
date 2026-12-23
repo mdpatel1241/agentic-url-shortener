@@ -1,0 +1,53 @@
+openapi: 3.0.3
+info: { title: URL shortener, version: "1.0" }
+paths:
+  /health:
+    get:
+      responses: { "200": { description: The service is up } }
+  /api/links:
+    post:
+      summary: Create a short link
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url]
+              properties:
+                url: { type: string, example: "https://example.com/page" }
+                alias: { type: string, pattern: "[A-Za-z0-9_-]{3,30}" }
+                ttlSeconds: { type: integer, minimum: 1, description: Lifetime of the link }
+      responses:
+        "201": { description: Created }
+        "400": { description: Bad input }
+        "401": { description: The X-Api-Key header is wrong or missing }
+        "409": { description: The alias is already used }
+        "422": { description: The address is not a public domain name }
+        "429": { description: Too many new links from this client }
+  /api/links/{code}:
+    delete:
+      parameters: [{ name: code, in: path, required: true, schema: { type: string } }]
+      responses: { "204": { description: Deleted }, "404": { description: Unknown link } }
+  /api/links/{code}/stats:
+    get:
+      summary: Clicks in total and per day
+      parameters: [{ name: code, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: The numbers }, "404": { description: Unknown link } }
+  /{code}:
+    get:
+      summary: Follow a short link
+      parameters: [{ name: code, in: path, required: true, schema: { type: string } }]
+      responses:
+        "301": { description: Redirect to the address }
+        "404": { description: Unknown link }
+        "410": { description: The link has expired }
+components:
+  schemas:
+    Error:
+      description: Every 4xx and 5xx answer has this format
+      type: object
+      properties:
+        status: { type: integer, example: 404 }
+        error: { type: string, example: Not Found }
+        message: { type: string, example: there is no such link }
+        path: { type: string, example: /unknown }

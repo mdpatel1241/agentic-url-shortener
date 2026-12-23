@@ -1,0 +1,12 @@
+{
+  "requirement": "Make the shortener safer, and make sure it can handle a lot of traffic.",
+  "decisions": {
+    "approve-design": [
+      "limit=30",
+      "approve"
+    ],
+    "approve-release": [
+      "approve"
+    ]
+  }
+}

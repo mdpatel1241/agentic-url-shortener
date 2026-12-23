@@ -1,0 +1,45 @@
+{
+  "decisions": [
+    "Check the time when a link is followed. No background job is needed and the moment is exact.",
+    "Save the end time and not the lifetime, so a restart cannot extend a link.",
+    "The new field is optional, so old data needs no migration."
+  ],
+  "tasks": [
+    {
+      "id": "link",
+      "title": "Add the end time to the link",
+      "after": [],
+      "file": "src/main/java/shortener/Link.java"
+    },
+    {
+      "id": "service",
+      "title": "Check lifetimes",
+      "after": [
+        "link"
+      ],
+      "file": "src/main/java/shortener/LinkService.java"
+    },
+    {
+      "id": "api",
+      "title": "Accept ttlSeconds",
+      "after": [
+        "service"
+      ],
+      "file": "src/main/java/shortener/Api.java"
+    },
+    {
+      "id": "openapi",
+      "title": "Describe ttlSeconds and 410",
+      "after": [],
+      "file": "openapi.yaml"
+    },
+    {
+      "id": "tests",
+      "title": "Lifetime tests",
+      "after": [
+        "service"
+      ],
+      "file": "src/test/java/shortener/ExpiryTest.java"
+    }
+  ]
+}

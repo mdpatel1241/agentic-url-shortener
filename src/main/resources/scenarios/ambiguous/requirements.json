@@ -1,0 +1,39 @@
+{
+  "problem": "Protect the service against abuse",
+  "concepts": [
+    "LinkService",
+    "Api"
+  ],
+  "questions": [
+    {
+      "key": "limit",
+      "question": "How many links may one client create per minute?",
+      "hint": "a number from 1 to 100",
+      "allowed": "[1-9][0-9]?|100",
+      "default": "60"
+    }
+  ],
+  "assumptions": [
+    "\"Safer\" means that links may only point to public domain names.",
+    "\"A lot of traffic\" has no number, so none is promised. Redirects are never limited."
+  ],
+  "criteria": [
+    {
+      "text": "Links to local or private addresses are refused",
+      "test": "AbuseTest#testPrivateAddresses"
+    },
+    {
+      "text": "A client that creates too many links has to wait, other clients do not",
+      "test": "AbuseTest#testLimitPerClient"
+    },
+    {
+      "text": "Creating links is limited, following them is not",
+      "test": "AbuseTest#testRedirectsNotLimited"
+    }
+  ],
+  "risks": [
+    "Behind a proxy all clients share one address, so the limit has to move to the proxy.",
+    "A public name can still point to a private address.",
+    "There was no load test."
+  ]
+}

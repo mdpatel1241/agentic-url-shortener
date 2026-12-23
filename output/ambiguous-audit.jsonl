@@ -1,0 +1,46 @@
+{"time":"2026-12-23T17:45:04.925700069Z","event":"started","node":"requirements","detail":"attempt 1","previous":""}
+{"time":"2026-12-23T17:45:04.927805505Z","event":"succeeded","node":"requirements","detail":"output 43665f0376110c3e, inputs {}, 2 ms","previous":"82f01c7ed8e55e0d"}
+{"time":"2026-12-23T17:45:04.927971749Z","event":"started","node":"clarify","detail":"attempt 1","previous":"a6bd3c4dcb12de38"}
+{"time":"2026-12-23T17:45:04.928139614Z","event":"started","node":"impact","detail":"attempt 1","previous":"7d6d919067ae9d4c"}
+{"time":"2026-12-23T17:45:04.930462361Z","event":"succeeded","node":"clarify","detail":"output 75d2641a3e8ed9e0, inputs {requirements=43665f0376110c3e}, 3 ms","previous":"cd66d0bab070bd11"}
+{"time":"2026-12-23T17:45:04.930643324Z","event":"succeeded","node":"impact","detail":"output 228023b40a040670, inputs {requirements=43665f0376110c3e}, 2 ms","previous":"b3c74fb91b8b67cb"}
+{"time":"2026-12-23T17:45:04.930730751Z","event":"started","node":"plan","detail":"attempt 1","previous":"c9a19fb2d0ce5b62"}
+{"time":"2026-12-23T17:45:04.933555268Z","event":"succeeded","node":"plan","detail":"output 255466c8d86556f2, inputs {clarify=75d2641a3e8ed9e0, impact=228023b40a040670, requirements=43665f0376110c3e}, 3 ms","previous":"ea3c7519b513ed05"}
+{"time":"2026-12-23T17:45:04.933778183Z","event":"started","node":"design","detail":"attempt 1","previous":"3ff8c6a8503646dc"}
+{"time":"2026-12-23T17:45:04.934435618Z","event":"succeeded","node":"design","detail":"output 018e48de6be4d203, inputs {plan=255466c8d86556f2}, 1 ms","previous":"b1aca8af8efcd665"}
+{"time":"2026-12-23T17:45:04.934545066Z","event":"started","node":"approve-design","detail":"attempt 1","previous":"a788c37a31413fc9"}
+{"time":"2026-12-23T17:45:04.935031357Z","event":"revised","node":"approve-design","detail":"limit=30","previous":"71ca684f630d82b3"}
+{"time":"2026-12-23T17:45:04.935458342Z","event":"replanned","node":"clarify","detail":"limit=30","previous":"c633c0b25087dc38"}
+{"time":"2026-12-23T17:45:05.035821805Z","event":"started","node":"clarify","detail":"attempt 1","previous":"579f46de0242b1c2"}
+{"time":"2026-12-23T17:45:05.036756526Z","event":"succeeded","node":"clarify","detail":"output e3fbe0e2a93f9748, inputs {requirements=43665f0376110c3e}, 1 ms","previous":"92f5a574350bc248"}
+{"time":"2026-12-23T17:45:05.036916467Z","event":"started","node":"plan","detail":"attempt 1","previous":"979910ed55079856"}
+{"time":"2026-12-23T17:45:05.039437942Z","event":"succeeded","node":"plan","detail":"output 255466c8d86556f2, inputs {clarify=e3fbe0e2a93f9748, impact=228023b40a040670, requirements=43665f0376110c3e}, 3 ms","previous":"ca644c0ba6c9ade0"}
+{"time":"2026-12-23T17:45:05.039580053Z","event":"started","node":"design","detail":"attempt 1","previous":"6ef7bd29a4ea4517"}
+{"time":"2026-12-23T17:45:05.041672386Z","event":"succeeded","node":"design","detail":"output fbabc5d29abdb411, inputs {plan=255466c8d86556f2}, 2 ms","previous":"4358742719c8419a"}
+{"time":"2026-12-23T17:45:05.041834650Z","event":"started","node":"approve-design","detail":"attempt 1","previous":"8660a0f75d8bf5db"}
+{"time":"2026-12-23T17:45:05.042367175Z","event":"succeeded","node":"approve-design","detail":"Approved by scripted reviewer, content fbabc5d29abdb411, inputs {design=fbabc5d29abdb411}, 1 ms","previous":"0951465654168a02"}
+{"time":"2026-12-23T17:45:05.042489518Z","event":"started","node":"code:limiter","detail":"attempt 1","previous":"f88ba5825bfd3b1c"}
+{"time":"2026-12-23T17:45:05.042619545Z","event":"started","node":"code:service","detail":"attempt 1","previous":"cb72e3152266f617"}
+{"time":"2026-12-23T17:45:05.042740237Z","event":"started","node":"code:openapi","detail":"attempt 1","previous":"bf387e6a9100f53c"}
+{"time":"2026-12-23T17:45:05.047015416Z","event":"succeeded","node":"code:limiter","detail":"output ea080011ea50dd7b, inputs {approve-design=c0d2382aaf442510}, 4 ms","previous":"727b0c9e8e3321a1"}
+{"time":"2026-12-23T17:45:05.047261230Z","event":"started","node":"code:api","detail":"attempt 1","previous":"58db3241efa51358"}
+{"time":"2026-12-23T17:45:05.048445095Z","event":"succeeded","node":"code:service","detail":"output b8314a1d16fc89c5, inputs {approve-design=c0d2382aaf442510}, 6 ms","previous":"4e9818b564b96edd"}
+{"time":"2026-12-23T17:45:05.052268792Z","event":"succeeded","node":"code:openapi","detail":"output 4a71dd357e0f4630, inputs {approve-design=c0d2382aaf442510}, 10 ms","previous":"aa9ee847209b41a6"}
+{"time":"2026-12-23T17:45:05.055242992Z","event":"succeeded","node":"code:api","detail":"output 2e28dbe55bfada31, inputs {approve-design=c0d2382aaf442510, code:limiter=ea080011ea50dd7b}, 6 ms","previous":"500168ab9d2a9d66"}
+{"time":"2026-12-23T17:45:05.055494606Z","event":"started","node":"code:tests","detail":"attempt 1","previous":"a5dd7b63e8042ab6"}
+{"time":"2026-12-23T17:45:05.056923570Z","event":"succeeded","node":"code:tests","detail":"output 801b2655c870b5bb, inputs {approve-design=c0d2382aaf442510, code:api=2e28dbe55bfada31, code:service=b8314a1d16fc89c5}, 1 ms","previous":"559a12f4bc050053"}
+{"time":"2026-12-23T17:45:05.057057041Z","event":"started","node":"test","detail":"attempt 1","previous":"e487d662c865e6f1"}
+{"time":"2026-12-23T17:45:05.057225196Z","event":"started","node":"security","detail":"attempt 1","previous":"a21e7f34f516a6db"}
+{"time":"2026-12-23T17:45:05.057313316Z","event":"started","node":"contract","detail":"attempt 1","previous":"32d5c66330c401b3"}
+{"time":"2026-12-23T17:45:05.057403451Z","event":"started","node":"document","detail":"attempt 1","previous":"2888d06b6538c962"}
+{"time":"2026-12-23T17:45:05.060977746Z","event":"succeeded","node":"security","detail":"output 82acd0683c15df87, inputs {code:api=2e28dbe55bfada31, code:limiter=ea080011ea50dd7b, code:openapi=4a71dd357e0f4630, code:service=b8314a1d16fc89c5, code:tests=801b2655c870b5bb}, 3 ms","previous":"981af0fc4ce80adb"}
+{"time":"2026-12-23T17:45:05.061287077Z","event":"succeeded","node":"contract","detail":"output bda93370e344e892, inputs {code:api=2e28dbe55bfada31, code:limiter=ea080011ea50dd7b, code:openapi=4a71dd357e0f4630, code:service=b8314a1d16fc89c5, code:tests=801b2655c870b5bb}, 4 ms","previous":"618a7abfa1e9d8d9"}
+{"time":"2026-12-23T17:45:05.069847300Z","event":"succeeded","node":"document","detail":"output cc08a318ad7f6d83, inputs {code:api=2e28dbe55bfada31, code:limiter=ea080011ea50dd7b, code:openapi=4a71dd357e0f4630, code:service=b8314a1d16fc89c5, code:tests=801b2655c870b5bb}, 12 ms","previous":"20c59f2072aec6c3"}
+{"time":"2026-12-23T17:45:07.825861534Z","event":"succeeded","node":"test","detail":"output d6da8f832bea82da, inputs {code:api=2e28dbe55bfada31, code:limiter=ea080011ea50dd7b, code:openapi=4a71dd357e0f4630, code:service=b8314a1d16fc89c5, code:tests=801b2655c870b5bb}, 2768 ms","previous":"5af7336df59e9057"}
+{"time":"2026-12-23T17:45:07.826187986Z","event":"started","node":"readiness","detail":"attempt 1","previous":"7d550be60c8f2fff"}
+{"time":"2026-12-23T17:45:07.827217823Z","event":"succeeded","node":"readiness","detail":"output b310cf34afbaf7a5, inputs {contract=bda93370e344e892, document=cc08a318ad7f6d83, security=82acd0683c15df87, test=d6da8f832bea82da}, 1 ms","previous":"b69963e33d874ff9"}
+{"time":"2026-12-23T17:45:07.827387325Z","event":"started","node":"approve-release","detail":"attempt 1","previous":"b9c3a374086507e0"}
+{"time":"2026-12-23T17:45:07.829151052Z","event":"succeeded","node":"approve-release","detail":"Approved by scripted reviewer, content 3fb1576ecaac8dc9, inputs {readiness=b310cf34afbaf7a5}, 2 ms","previous":"2cf8ec2623d19fa8"}
+{"time":"2026-12-23T17:45:07.829935046Z","event":"started","node":"release","detail":"attempt 1","previous":"4d73720c26629eab"}
+{"time":"2026-12-23T17:45:07.835122165Z","event":"succeeded","node":"release","detail":"output f671efcd94dc412e, inputs {approve-release=08eaefad1321b049}, 6 ms","previous":"6d0d4a3d2a84d597"}
+{"time":"2026-12-23T17:45:07.835309772Z","event":"finished","node":"","detail":"{steps started=22, success rate=100%, most steps at once=4, retries=0, sent back=1, rollbacks=0, mean time to recovery=-, total time=2910 ms}","previous":"c4bfc9737b9f2326"}

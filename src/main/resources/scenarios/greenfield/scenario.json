@@ -1,0 +1,11 @@
+{
+  "requirement": "Build a URL shortener with APIs to create and delete short links, redirects, click analytics per day, and data that survives a restart.",
+  "decisions": {
+    "approve-design": [
+      "approve"
+    ],
+    "approve-release": [
+      "approve"
+    ]
+  }
+}

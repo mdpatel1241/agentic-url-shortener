@@ -1,0 +1,31 @@
+{
+  "problem": "Add an optional lifetime to links",
+  "concepts": [
+    "Link"
+  ],
+  "questions": [],
+  "assumptions": [
+    "The statistics of an expired link stay available."
+  ],
+  "criteria": [
+    {
+      "text": "A link works until its lifetime ends and gives 410 from that exact moment",
+      "test": "ExpiryTest#testExpiry"
+    },
+    {
+      "text": "A lifetime below one second is refused",
+      "test": "ExpiryTest#testInvalidTtl"
+    },
+    {
+      "text": "Links saved by the old version still work",
+      "test": "ExpiryTest#testOldData"
+    },
+    {
+      "text": "Existing behaviour is unchanged",
+      "test": "ApiTest#testCreateRedirectDelete"
+    }
+  ],
+  "risks": [
+    "The old version cannot read the new field, so going back needs a copy of the data file."
+  ]
+}
